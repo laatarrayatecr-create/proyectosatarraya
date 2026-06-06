@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos Digitales – Liceo Evangélico La Atarraya</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b3e;
+    --navy-mid: #162550;
+    --gold: #f5b800;
+    --gold-light: #ffd84d;
+    --gold-pale: #fff8e1;
+    --white: #ffffff;
+    --off: #f4f3ef;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e3db;
+    --card-bg: #ffffff;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,184,0,.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,184,0,.10);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .school-badge {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: -1px;
+  }
+
+  .header-text { flex: 1; }
+
+  .school-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .subject-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .header-stats {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .stat-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+    margin-top: 2px;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-add:hover { background: var(--navy-mid); transform: translateY(-1px); }
+  .btn-add svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── GRID ── */
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform .2s, box-shadow .2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(13,27,62,.10);
+  }
+
+  .card-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: #e9e7e0;
+  }
+
+  .card-thumb-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #e9e7e0 0%, #d5d3ca 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .student-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .student-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .link-item a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 400;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    transition: background .15s, border-color .15s;
+    word-break: break-all;
+  }
+  .link-item a:hover {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+  }
+  .link-icon { width: 13px; height: 13px; flex-shrink: 0; color: var(--muted); }
+
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    padding: 0 20px 16px;
+  }
+
+  .btn-icon {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 12px;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background .15s, color .15s;
+  }
+  .btn-icon:hover { background: var(--off); color: var(--text); }
+  .btn-icon.danger:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .btn-icon svg { width: 13px; height: 13px; }
+
+  /* ── EMPTY STATE ── */
+  #empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .empty-sub { color: var(--muted); font-size: 14px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,62,.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    position: relative;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"], input[type="url"], textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: var(--white);
+    transition: border-color .2s;
+  }
+  input[type="text"]:focus, input[type="url"]:focus, textarea:focus {
+    border-color: var(--navy);
+  }
+
+  .links-inputs { display: flex; flex-direction: column; gap: 8px; }
+
+  .link-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .link-row input { flex: 1; }
+
+  .btn-remove-link {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--muted);
+    display: flex; align-items: center;
+    transition: background .15s, color .15s;
+    flex-shrink: 0;
+  }
+  .btn-remove-link:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .btn-remove-link svg { width: 14px; height: 14px; }
+
+  .btn-add-link {
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, color .15s, border-color .15s;
+    margin-top: 4px;
+  }
+  .btn-add-link:hover { background: var(--off); color: var(--text); border-color: var(--navy); }
+  .btn-add-link svg { width: 13px; height: 13px; }
+
+  /* Image upload */
+  .img-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+  }
+  .img-upload-area:hover { border-color: var(--navy); background: var(--off); }
+  .img-upload-area input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+  .img-upload-area img {
+    max-height: 120px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: block;
+    margin-left: auto; margin-right: auto;
+  }
+  .img-upload-hint {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .img-upload-hint strong { color: var(--navy); }
+
+  /* Modal URL input */
+  .url-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  .btn-cancel {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: background .15s;
+  }
+  .btn-cancel:hover { background: var(--off); }
+
+  .btn-save {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-save:hover { background: var(--navy-mid); }
+
+  .btn-close-modal {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px;
+    cursor: pointer;
+    color: var(--muted);
+    display: flex;
+  }
+  .btn-close-modal:hover { color: var(--text); }
+  .btn-close-modal svg { width: 16px; height: 16px; }
+
+  .error-msg {
+    color: #b91c1c;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .header-stats { text-align: left; }
+    main { padding: 28px 16px 60px; }
+    .modal { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="school-badge">LA</div>
+    <div class="header-text">
+      <div class="school-name">Liceo Evangélico La Atarraya</div>
+      <span class="subject-tag">Creación de Contenido Digital</span>
+    </div>
+    <div class="header-stats">
+      <div class="stat-count" id="counter">0</div>
+      <div class="stat-label">proyectos publicados</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="section-title">Proyectos de alumnos</div>
+    <button class="btn-add" onclick="openModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Agregar alumno
+    </button>
+  </div>
+
+  <div id="grid">
+    <div id="empty">
+      <div class="empty-icon">🎓</div>
+      <div class="empty-title">Aún no hay proyectos</div>
+      <div class="empty-sub">Haz clic en "Agregar alumno" para publicar el primer proyecto.</div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="btn-close-modal" onclick="closeModal()" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="modal-title" id="modalTitle">Agregar alumno</div>
+
+    <div class="field">
+      <label for="inputName">Nombre del alumno *</label>
+      <input type="text" id="inputName" placeholder="Ej. María López" />
+      <div class="error-msg" id="errName">Por favor ingresa el nombre del alumno.</div>
+    </div>
+
+    <div class="field">
+      <label>Imagen de vista previa</label>
+      <div class="img-upload-area" id="uploadArea">
+        <input type="file" accept="image/*" id="inputImg" onchange="handleImgUpload(event)" />
+        <img id="previewImg" src="" alt="" style="display:none;" />
+        <div class="img-upload-hint" id="uploadHint">
+          <strong>Haz clic para subir</strong> o arrastra una imagen<br>
+          JPG, PNG, GIF, WEBP
+        </div>
+      </div>
+      <div class="url-hint">También puedes pegar una URL de imagen abajo:</div>
+      <input type="url" id="inputImgUrl" placeholder="https://ejemplo.com/imagen.jpg" style="margin-top:6px;" oninput="handleImgUrl()" />
+    </div>
+
+    <div class="field">
+      <label>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-1px; margin-right:4px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Enlace(s) de creaciones *
+      </label>
+      <div class="links-inputs" id="linksInputs">
+        <div class="link-row">
+          <input type="url" placeholder="https://mi-proyecto.com" />
+        </div>
+      </div>
+      <button type="button" class="btn-add-link" onclick="addLinkRow()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Agregar otro enlace
+      </button>
+      <div class="error-msg" id="errLinks">Agrega al menos un enlace válido.</div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveStudent()">Guardar proyecto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let students = JSON.parse(localStorage.getItem('atarraya_students') || '[]');
+  let editingId = null;
+  let currentImgData = '';
+
+  function save() {
+    localStorage.setItem('atarraya_students', JSON.stringify(students));
+  }
+
+  function initials(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  }
+
+  function shortUrl(url) {
+    try {
+      const u = new URL(url);
+      return (u.hostname + u.pathname).replace(/\/$/, '').substring(0, 40);
+    } catch { return url.substring(0, 40); }
+  }
+
+  function renderAll() {
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('empty');
+    document.getElementById('counter').textContent = students.length;
+
+    const existing = grid.querySelectorAll('.card');
+    existing.forEach(c => c.remove());
+
+    if (students.length === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    students.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = s.id;
+
+      const thumbHtml = s.img
+        ? `<img class="card-thumb" src="${s.img}" alt="Vista previa de ${s.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+           <div class="card-thumb-placeholder" style="display:none;">Sin imagen</div>`
+        : `<div class="card-thumb-placeholder">Sin imagen</div>`;
+
+      const linksHtml = s.links.map(l => `
+        <li class="link-item">
+          <a href="${l}" target="_blank" rel="noopener">
+            <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            ${shortUrl(l)}
+          </a>
+        </li>`).join('');
+
+      card.innerHTML = `
+        ${thumbHtml}
+        <div class="card-body">
+          <div class="student-row">
+            <div class="avatar">${initials(s.name)}</div>
+            <div class="student-name">${s.name}</div>
+          </div>
+          <ul class="links-list">${linksHtml}</ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn-icon" onclick="editStudent('${s.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Editar
+          </button>
+          <button class="btn-icon danger" onclick="deleteStudent('${s.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            Eliminar
+          </button>
+        </div>`;
+
+      grid.appendChild(card);
+    });
+  }
+
+  function openModal(id = null) {
+    editingId = id;
+    currentImgData = '';
+    document.getElementById('inputName').value = '';
+    document.getElementById('inputImgUrl').value = '';
+    document.getElementById('previewImg').style.display = 'none';
+    document.getElementById('uploadHint').style.display = 'block';
+    document.getElementById('errName').style.display = 'none';
+    document.getElementById('errLinks').style.display = 'none';
+
+    const linksContainer = document.getElementById('linksInputs');
+    linksContainer.innerHTML = '<div class="link-row"><input type="url" placeholder="https://mi-proyecto.com" /></div>';
+
+    if (id) {
+      const s = students.find(x => x.id === id);
+      document.getElementById('modalTitle').textContent = 'Editar alumno';
+      document.getElementById('inputName').value = s.name;
+      if (s.img) {
+        currentImgData = s.img;
+        const img = document.getElementById('previewImg');
+        img.src = s.img;
+        img.style.display = 'block';
+        document.getElementById('uploadHint').style.display = 'none';
+        if (s.img.startsWith('http')) document.getElementById('inputImgUrl').value = s.img;
+      }
+      linksContainer.innerHTML = '';
+      s.links.forEach((l, i) => {
+        linksContainer.appendChild(createLinkRow(l, i > 0));
+      });
+    } else {
+      document.getElementById('modalTitle').textContent = 'Agregar alumno';
+    }
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('inputName').focus();
+  }
+
+  function createLinkRow(value = '', removable = true) {
+    const row = document.createElement('div');
+    row.className = 'link-row';
+    const inp = document.createElement('input');
+    inp.type = 'url';
+    inp.placeholder = 'https://mi-proyecto.com';
+    inp.value = value;
+    row.appendChild(inp);
+    if (removable) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-remove-link';
+      btn.title = 'Quitar enlace';
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      btn.onclick = () => row.remove();
+      row.appendChild(btn);
+    }
+    return row;
+  }
+
+  function addLinkRow() {
+    document.getElementById('linksInputs').appendChild(createLinkRow('', true));
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    editingId = null;
+  }
+
+  function overlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function handleImgUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      currentImgData = ev.target.result;
+      const img = document.getElementById('previewImg');
+      img.src = currentImgData;
+      img.style.display = 'block';
+      document.getElementById('uploadHint').style.display = 'none';
+      document.getElementById('inputImgUrl').value = '';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleImgUrl() {
+    const url = document.getElementById('inputImgUrl').value.trim();
+    if (url) {
+      currentImgData = url;
+      const img = document.getElementById('previewImg');
+      img.src = url;
+      img.style.display = 'block';
+      document.getElementById('uploadHint').style.display = 'none';
+    } else {
+      currentImgData = '';
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('uploadHint').style.display = 'block';
+    }
+  }
+
+  function saveStudent() {
+    let valid = true;
+    const name = document.getElementById('inputName').value.trim();
+    if (!name) {
+      document.getElementById('errName').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('errName').style.display = 'none';
+    }
+
+    const linkInputs = document.querySelectorAll('#linksInputs input[type="url"]');
+    const links = Array.from(linkInputs).map(i => i.value.trim()).filter(v => v.length > 0);
+    if (links.length === 0) {
+      document.getElementById('errLinks').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('errLinks').style.display = 'none';
+    }
+
+    if (!valid) return;
+
+    if (editingId) {
+      const idx = students.findIndex(x => x.id === editingId);
+      students[idx] = { ...students[idx], name, links, img: currentImgData };
+    } else {
+      students.push({ id: Date.now().toString(), name, links, img: currentImgData });
+    }
+
+    save();
+    renderAll();
+    closeModal();
+  }
+
+  function editStudent(id) { openModal(id); }
+
+  function deleteStudent(id) {
+    const s = students.find(x => x.id === id);
+    if (!confirm(`¿Eliminar el proyecto de ${s.name}?`)) return;
+    students = students.filter(x => x.id !== id);
+    save();
+    renderAll();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  renderAll();
+</script>
+</body>
+</html>
